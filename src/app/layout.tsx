@@ -9,8 +9,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Paystream - 핫딜 이커머스",
-  description: "PayStream 핫딜 이커머스 와이어프레임",
+  title: "Paystream - 숙소 최저가·특가",
+  description: "제휴 숙소·플랫폼 특가 비교 서비스 PayStream 웹 (와이어프레임)",
 };
 
 export default function RootLayout({

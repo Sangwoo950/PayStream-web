@@ -1,44 +1,45 @@
-import { FaFire, FaImage, FaTv, FaTshirt, FaUtensils } from "react-icons/fa";
+import { FaBolt, FaFire, FaHome, FaHotel, FaImage, FaUmbrellaBeach } from "react-icons/fa";
 import { WireframeBox } from "@/components/ui/WireframeBox";
 import { ProductCard } from "./ProductCard";
 import { TimeSaleTimer } from "./TimeSaleTimer";
 
-const previewProducts = [
+/** API 연동 전: 숙소(1박 기준) 와이어프레임용 목 데이터 */
+const previewLodgingDeals = [
   {
-    discount: "75% 할인",
+    discount: "45% 할인",
     badges: [{ text: "타임딜", color: "bg-blue-500" }],
-    title: "상품 제목 (2줄까지 표시)",
-    original: "₩120,000",
-    sale: "₩30,000",
+    title: "[강릉] 오션뷰 호텔 디럭스 더블 / 조식 포함 (2인)",
+    original: "₩220,000",
+    sale: "₩121,000",
     timer: "12:45:30",
-    seller: "판매자",
+    seller: "야놀자",
   },
   {
-    discount: "60% 할인",
+    discount: "35% 할인",
     badges: [],
-    title: "상품 제목 예시",
-    original: "₩80,000",
-    sale: "₩32,000",
+    title: "[제주] 성산 일출뷰 펜션 스탠다드룸 1박",
+    original: "₩180,000",
+    sale: "₩117,000",
     timer: "08:20:15",
-    seller: "판매자",
+    seller: "여기어때",
   },
   {
-    discount: "85% 할인",
+    discount: "52% 할인",
     badges: [{ text: "신규", color: "bg-orange-500" }],
-    title: "상품 제목 텍스트",
-    original: "₩150,000",
-    sale: "₩22,500",
+    title: "[부산] 해운대 근처 비즈니스 호템 트윈",
+    original: "₩160,000",
+    sale: "₩76,800",
     timer: "23:59:59",
-    seller: "판매자",
+    seller: "아고다",
   },
   {
-    discount: "50% 할인",
+    discount: "28% 할인",
     badges: [],
-    title: "상품명 샘플",
-    original: "₩100,000",
-    sale: "₩50,000",
+    title: "[가평] 수상레저 인근 글램핑 1박 패키지",
+    original: "₩290,000",
+    sale: "₩208,800",
     timer: "15:30:00",
-    seller: "판매자",
+    seller: "캠핑장 직거래",
   },
 ];
 
@@ -49,7 +50,7 @@ export function HomePage() {
         <h1 className="mb-2 text-4xl font-bold text-gray-800">
           <FaFire className="inline text-red-500" /> 실시간 핫딜
         </h1>
-        <p className="text-gray-600">지금 놓치면 후회할 최고의 할인 상품들!</p>
+        <p className="text-gray-600">제휴 숙소·플랫폼 특가를 한곳에서 비교해 보세요.</p>
       </div>
 
       <WireframeBox
@@ -66,8 +67,10 @@ export function HomePage() {
       <div className="mb-8 rounded-xl bg-gradient-to-r from-red-500 to-orange-500 p-6 text-white">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="mb-2 text-2xl font-bold">⚡ 타임 세일</h2>
-            <p className="text-white/80">특별한 시간, 특별한 가격!</p>
+            <h2 className="mb-2 flex items-center gap-2 text-2xl font-bold">
+              <FaBolt className="text-yellow-200" aria-hidden /> 타임 세일
+            </h2>
+            <p className="text-white/80">마감 임박 1박 특가만 모았어요.</p>
           </div>
           <div className="text-center">
             <div className="mb-2 text-sm">남은 시간</div>
@@ -78,9 +81,9 @@ export function HomePage() {
 
       <div className="mb-8 grid grid-cols-3 gap-4">
         {[
-          { icon: FaTv, label: "가전", color: "text-blue-500" },
-          { icon: FaUtensils, label: "식품", color: "text-green-500" },
-          { icon: FaTshirt, label: "패션", color: "text-purple-500" },
+          { icon: FaHotel, label: "호텔", color: "text-blue-500" },
+          { icon: FaHome, label: "펜션·민박", color: "text-green-500" },
+          { icon: FaUmbrellaBeach, label: "리조트·글램핑", color: "text-purple-500" },
         ].map(({ icon: Icon, label, color }) => (
           <WireframeBox
             key={label}
@@ -97,7 +100,7 @@ export function HomePage() {
         <FaFire /> 지금 가장 핫한 딜
       </h2>
       <div className="grid grid-cols-4 gap-6">
-        {previewProducts.map((p) => (
+        {previewLodgingDeals.map((p) => (
           <ProductCard key={p.title} {...p} />
         ))}
       </div>

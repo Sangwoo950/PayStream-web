@@ -10,7 +10,7 @@ export function Footer() {
             <h4 className="mb-4 text-lg font-bold">
               <FaFire className="inline" /> Paystream
             </h4>
-            <p className="text-sm text-gray-400">핫딜 이커머스 플랫폼</p>
+            <p className="text-sm text-gray-400">숙소 최저가·특가 비교</p>
           </div>
           <div>
             <h5 className="mb-3 font-semibold">고객센터</h5>

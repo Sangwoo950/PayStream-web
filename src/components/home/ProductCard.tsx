@@ -9,6 +9,7 @@ type Props = {
   original: string;
   sale: string;
   timer: string;
+  /** 예약·가격 출처(OTA·직예약 등). API 필드명 확정 시 이름만 맞추면 됨 */
   seller: string;
 };
 

@@ -6,7 +6,7 @@ import { FaBox, FaCreditCard, FaFire, FaHome, FaSearch, FaShieldAlt, FaUser } fr
 
 const navItems = [
   { href: "/", label: "홈", icon: FaHome },
-  { href: "/products", label: "상품", icon: FaBox },
+  { href: "/products", label: "숙소", icon: FaBox },
   { href: "/payment", label: "결제", icon: FaCreditCard },
   { href: "/user", label: "사용자", icon: FaUser },
   { href: "/admin", label: "관리자", icon: FaShieldAlt },
@@ -48,7 +48,7 @@ export function Navbar() {
               <FaSearch className="mr-2 mt-4 text-gray-400" />
               <input
                 type="text"
-                placeholder="핫딜 상품 검색..."
+                placeholder="지역·숙소명 검색…"
                 className="w-48 bg-transparent outline-none"
               />
             </div>

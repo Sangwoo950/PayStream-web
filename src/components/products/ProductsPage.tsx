@@ -1,80 +1,78 @@
 "use client";
 
 import {
-  FaBlender,
-  FaCoffee,
-  FaHeadphones,
-  FaLaptop,
-  FaMobileAlt,
+  FaBed,
+  FaHome,
+  FaHotel,
+  FaMapMarkedAlt,
   FaRegClock,
-  FaShoePrints,
   FaShoppingCart,
   FaStore,
   FaThLarge,
-  FaTshirt,
-  FaTv,
-  FaUtensils,
+  FaUmbrellaBeach,
 } from "react-icons/fa";
 import { WireframeBox } from "@/components/ui/WireframeBox";
 
-const icons = [FaLaptop, FaHeadphones, FaBlender, FaShoePrints, FaCoffee, FaMobileAlt];
+/** 목 카드 썸네일용 아이콘 (실데이터 연동 시 숙소 이미지로 교체) */
+const lodgingPreviewIcons = [FaHotel, FaHome, FaUmbrellaBeach, FaBed, FaMapMarkedAlt, FaHotel];
 
-const products = [
+/** API 연동 전: 숙소 특가 목록 와이어프레임 (가격은 1박 기준 예시) */
+const lodgingDeals = [
   {
-    title: "노트북 게이밍 고성능 SSD 512GB",
-    original: "₩2,000,000",
-    sale: "₩600,000",
-    discount: "70% 할인",
-    desc: "고성능 게이밍 노트북, RTX 4060 탑재",
+    title: "[서울] 명동 인근 호텔 스탠다드 트윈 / 무료 Wi-Fi",
+    original: "₩190,000",
+    sale: "₩95,000",
+    discount: "50% 할인",
+    desc: "지하철 도보 5분 · 남산 케이블카 인근",
     timer: "05:30:00",
-    store: "Tech Store",
+    store: "야놀자",
   },
   {
-    title: "무선 블루투스 헤드폰 노이즈캔슬링",
-    original: "₩300,000",
-    sale: "₩105,000",
-    discount: "65% 할인",
-    desc: "프리미엄 노이즈 캔슬링 기능",
+    title: "[양양] 서핑 거리 프라이빗 게스트하우스 더블",
+    original: "₩140,000",
+    sale: "₩77,000",
+    discount: "45% 할인",
+    desc: "서핑샵 할인 쿠폰 제공 · 주차 가능",
     timer: "10:15:30",
-    store: "Audio Plus",
+    store: "에어비앤비",
   },
   {
-    title: "스마트 믹서기 블렌더 10단계",
-    original: "₩200,000",
-    sale: "₩40,000",
-    discount: "80% 할인",
+    title: "[경주] 보문단지 인근 한옥스테이 1박 (2인 조식)",
+    original: "₩320,000",
+    sale: "₩160,000",
+    discount: "50% 할인",
     badges: ["신규"],
-    desc: "강력한 모터, 10단계 속도 조절",
+    desc: "테라스 · 전통찻잔 체험 포함",
     timer: "18:45:00",
-    store: "Home Mart",
+    store: "여기어때",
   },
   {
-    title: "운동화 런닝화 쿠션 경량 스니커즈",
-    original: "₩150,000",
-    sale: "₩67,500",
-    discount: "55% 할인",
-    desc: "최고의 쿠션감, 통기성 우수",
+    title: "[여수] 밤바다 야경룸 오션뷰 호텔",
+    original: "₩210,000",
+    sale: "₩136,500",
+    discount: "35% 할인",
+    desc: "이순신대교 전망 · 연박 할인",
     timer: "20:00:00",
-    store: "Sport Zone",
+    store: "호텔스닷컴",
   },
   {
-    title: "프리미엄 원두커피 세트 500g x 3",
-    original: "₩60,000",
-    sale: "₩15,000",
-    discount: "75% 할인",
-    desc: "갓 볶은 원두, 다양한 원산지",
+    title: "[설악] 케이블카 인근 리조트 패밀리룸",
+    original: "₩450,000",
+    sale: "₩270,000",
+    discount: "40% 할인",
+    desc: "실내 수영장 이용권 포함",
     timer: "03:20:15",
-    store: "Coffee Lab",
+    store: "아고다",
   },
   {
-    title: "무선충전기 고속 충전 패드 15W",
-    original: "₩50,000",
-    sale: "₩20,000",
-    discount: "60% 할인",
+    title: "[포천] 산림욕장 인근 캠핑장 글램핑 2인",
+    original: "₩180,000",
+    sale: "₩108,000",
+    discount: "40% 할인",
     badges: ["타임딜"],
-    desc: "15W 고속충전, 모든 기기 호환",
+    desc: "개별 화장실 · 바비큐 그릴 대여",
     timer: "01:30:00",
-    store: "Mobile Shop",
+    store: "직예약",
   },
 ];
 
@@ -82,25 +80,25 @@ export function ProductsPage() {
   return (
     <>
       <div className="mb-8">
-        <h1 className="mb-2 text-4xl font-bold text-gray-800">전체 상품</h1>
-        <p className="text-gray-600">모든 핫딜 상품을 한눈에 확인하세요</p>
+        <h1 className="mb-2 text-4xl font-bold text-gray-800">숙소 특가</h1>
+        <p className="text-gray-600">호텔·펜션·캠핑 등 1박 기준 최저가 딜을 한눈에 보세요.</p>
       </div>
 
-      <div className="mb-6 flex space-x-2 rounded-xl bg-white p-2 shadow-sm">
+      <div className="mb-6 flex flex-wrap gap-2 rounded-xl bg-white p-2 shadow-sm">
         <button
           type="button"
-          className="flex-1 rounded-lg bg-blue-500 py-3 font-semibold text-white"
+          className="flex-1 min-w-[5.5rem] rounded-lg bg-blue-500 py-3 font-semibold text-white"
         >
           <FaThLarge className="inline" /> 전체
         </button>
-        <button type="button" className="flex-1 rounded-lg py-3 font-semibold text-gray-700 hover:bg-gray-100">
-          <FaTv className="inline" /> 가전
+        <button type="button" className="flex-1 min-w-[5.5rem] rounded-lg py-3 font-semibold text-gray-700 hover:bg-gray-100">
+          <FaHotel className="inline" /> 호텔
         </button>
-        <button type="button" className="flex-1 rounded-lg py-3 font-semibold text-gray-700 hover:bg-gray-100">
-          <FaUtensils className="inline" /> 식품
+        <button type="button" className="flex-1 min-w-[5.5rem] rounded-lg py-3 font-semibold text-gray-700 hover:bg-gray-100">
+          <FaHome className="inline" /> 펜션·민박
         </button>
-        <button type="button" className="flex-1 rounded-lg py-3 font-semibold text-gray-700 hover:bg-gray-100">
-          <FaTshirt className="inline" /> 패션
+        <button type="button" className="flex-1 min-w-[5.5rem] rounded-lg py-3 font-semibold text-gray-700 hover:bg-gray-100">
+          <FaUmbrellaBeach className="inline" /> 리조트·글램핑
         </button>
       </div>
 
@@ -113,7 +111,7 @@ export function ProductsPage() {
             <div className="mb-6">
               <h4 className="mb-3 font-semibold text-gray-700">가격 범위</h4>
               <div className="space-y-2 text-sm">
-                {["1만원 미만", "1만원 ~ 5만원", "5만원 ~ 10만원", "10만원 이상"].map((t) => (
+                {["5만원 미만/박", "5만~10만원/박", "10만~20만원/박", "20만원 이상/박"].map((t) => (
                   <label key={t} className="flex items-center">
                     <input type="checkbox" className="mr-2" />
                     {t}
@@ -154,7 +152,7 @@ export function ProductsPage() {
         <div className="col-span-9">
           <div className="mb-4 flex items-center justify-between">
             <p className="text-gray-600">
-              <span className="font-bold text-blue-600">1,234</span>개의 핫딜 상품
+              <span className="font-bold text-blue-600">428</span>개의 숙소 특가
             </p>
             <div className="flex space-x-2">
               <button type="button" className="rounded bg-blue-500 px-3 py-1 text-white">
@@ -167,8 +165,8 @@ export function ProductsPage() {
           </div>
 
           <div className="grid grid-cols-3 gap-6">
-            {products.map((p, i) => {
-              const Icon = icons[i % icons.length];
+            {lodgingDeals.map((p, i) => {
+              const Icon = lodgingPreviewIcons[i % lodgingPreviewIcons.length];
               return (
                 <WireframeBox
                   key={p.title}
@@ -204,7 +202,7 @@ export function ProductsPage() {
                     type="button"
                     className="w-full rounded-lg bg-blue-500 py-2 text-sm text-white hover:bg-blue-600"
                   >
-                    <FaShoppingCart className="inline" /> 구매하기
+                    <FaShoppingCart className="inline" /> 예약·결제
                   </button>
                 </WireframeBox>
               );
